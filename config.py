@@ -5,5 +5,6 @@ load_dotenv()
 
 class Settings:
     SECRET_KEY = os.getenv("SECRET_KEY")
+    SQLALCHEMY_DATABASE_URL = os.getenv("SQLALCHEMY_DATABASE_URL")
 
 settings = Settings()

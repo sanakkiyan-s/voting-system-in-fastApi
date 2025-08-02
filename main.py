@@ -3,7 +3,7 @@ import models
 import schema
 from database import engine, SessionLocal
 from passlib.context import CryptContext
-
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from routers import post, user, auth , vote
 # PS C:\Users\SS\Desktop\python> cd fastApi
@@ -16,7 +16,13 @@ from routers import post, user, auth , vote
 
 
 app = FastAPI()
-
+origins = ["*"]
+app.add_middleware(CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 models.Base.metadata.create_all(bind=engine)
